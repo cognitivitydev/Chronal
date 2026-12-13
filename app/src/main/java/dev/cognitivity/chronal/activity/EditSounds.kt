@@ -245,8 +245,15 @@ class EditSounds: BaseActivity() {
                             .clip(RoundedCornerShape(16.dp))
                             .background(if(selection == i) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface)
                             .clickable {
-                                selection = if(selection == i) -1 else i
-                                if(selection == i) { pendingHighId = sound.packId; pendingLowId = sound.packId }
+                                // Close only if this row is already chosen for both, otherwise choose both
+                                selection = if(selection == i && pendingHighId == sound.packId && pendingLowId == sound.packId) -1 else i
+                                if(selection == i) {
+                                    pendingHighId = sound.packId
+                                    pendingLowId = sound.packId
+                                } else {
+                                    pendingHighId = selectedHighId
+                                    pendingLowId = selectedLowId
+                                }
                             }
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
