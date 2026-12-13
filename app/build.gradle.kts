@@ -1,3 +1,6 @@
+
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 /*
  * Chronal: Metronome app for Android
  * Copyright (C) 2026  cognitivity
@@ -18,20 +21,22 @@
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.0"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
 
 android {
     namespace = "dev.cognitivity.chronal"
-    compileSdk = 36
+
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "dev.cognitivity.chronal"
-        minSdk = 23
-        targetSdk = 36
+        minSdk = 24
+        targetSdk = 37
         versionCode = 16
         versionName = "1.1.3"
 
@@ -52,12 +57,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     buildFeatures {
@@ -73,6 +74,12 @@ android {
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
     }
 }
 
@@ -95,7 +102,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.gson)
     implementation(libs.ui)
-    implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.foundation)
     implementation(libs.reorderable)
     implementation(libs.rxjava)
@@ -114,8 +120,8 @@ dependencies {
 val changelogSourceDir = file("${rootDir}/metadata/en-US/changelogs/")
 val changelogTargetDir = file("src/main/assets/changelogs/")
 
-// Task to copy changelog files to assets
-val copyChangelogsToAssets by tasks.registering(Copy::class) {
+val copyChangelogsToAssets = tasks.register<Copy>("copyChangelogsToAssets") {
+    description = "Task to copy changelog files to assets"
     from(changelogSourceDir)
     into(changelogTargetDir)
     include("*.txt")

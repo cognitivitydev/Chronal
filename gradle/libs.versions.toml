@@ -1,29 +1,30 @@
 [versions]
-agp = "8.10.1"
-datastorePreferences = "1.1.7"
-foundation = "1.8.3"
-glanceAppwidget = "1.1.1"
-gson = "2.11.0"
-kotlin = "2.3.0"
-coreKtx = "1.16.0"
-kotlinxSerializationJson = "1.7.3"
-lifecycleRuntimeKtx = "2.9.2"
-activityCompose = "1.10.1"
-composeBom = "2025.07.00"
-coreSplashscreen = "1.0.1"
-graphicsShapesAndroid = "1.0.1"
-navigationCompose = "2.9.3"
+agp = "9.3.3"
+datastorePreferences = "1.3.0"
+foundation = "1.13.1"
+glanceAppwidget = "1.2.0"
+gson = "2.15.0"
+kotlin = "2.5.0"
+coreKtx = "1.19.1"
+kotlinGradlePlugin = "2.4.21"
+kotlinxSerializationJson = "1.13.0"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+composeBom = "2026.12.00"
+coreSplashscreen = "1.2.0"
+graphicsShapesAndroid = "1.1.0"
+navigationCompose = "2.10.2"
 reorderable = "3.1.0"
-runtimeLivedata = "1.8.3"
-rxandroid = "2.1.0"
-rxjava = "2.2.9"
-rxkotlin = "2.3.0"
-ui = "1.8.3"
-material3WindowSizeClassAndroidVersion = "1.3.2"
-material3AdaptiveNavigationSuiteAndroid = "1.3.2"
-material = "1.12.0"
-materialKolor = "4.1.1"
-workManager = "2.11.1"
+runtimeLivedata = "1.13.1"
+rxandroid = "2.1.1"
+rxjava = "2.2.21"
+rxkotlin = "2.4.0"
+ui = "1.13.1"
+material3WindowSizeClassAndroidVersion = "1.5.0"
+material3AdaptiveNavigationSuiteAndroid = "1.5.0"
+material = "1.14.0"
+materialKolor = "5.0.1"
+workManager = "2.12.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -43,9 +44,10 @@ androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", versi
 androidx-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-material3 = { group = "androidx.compose.material3", name = "material3", version = "1.5.0-alpha15" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3", version = "1.5.0" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-graphics-shapes-android = { group = "androidx.graphics", name = "graphics-shapes-android", version.ref = "graphicsShapesAndroid" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinGradlePlugin" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 rxandroid = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxandroid" }
@@ -60,5 +62,4 @@ materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "ma
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
