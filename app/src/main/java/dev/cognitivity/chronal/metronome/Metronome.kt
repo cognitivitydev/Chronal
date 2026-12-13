@@ -320,7 +320,8 @@ class Metronome(
             return
         }
         for((trackIndex, track) in tracks.withIndex()) {
-            if (!track.enabled) continue
+            // Disabled click tracks keep counting silently to stay in sync
+            if (!track.enabled && track !is ClickTrack) continue
 
             when(track) {
                 is ClickTrack -> {
@@ -345,6 +346,13 @@ class Metronome(
             val beatIndex = (track.index + 1).mod(pattern.size)
             val beat = pattern[beatIndex]
             track.index = beatIndex
+
+            if (!track.enabled) track.muted = true
+            else if (track.muted && beat.index == 0) track.muted = false
+            if (track.muted) {
+                nextBeat(track, beat)
+                continue
+            }
 
             if (beat.duration >= 0) {
                 mixTick(outputBuffer, frameStartSample, track.nextBeatSample, trackIndex, beat.pitch)

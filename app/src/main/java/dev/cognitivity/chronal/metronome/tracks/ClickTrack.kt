@@ -77,6 +77,8 @@ class ClickTrack(
 
     var nextBeatSample: Long = 0L
     var sampleRemainder: Double = 0.0
+    // Silent while disabled, and after enabling until the next measure starts
+    var muted: Boolean = false
 
     fun setRhythm(newRhythm: Rhythm) {
         this.rhythm = newRhythm
