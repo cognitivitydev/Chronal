@@ -130,10 +130,26 @@ data class SoundPack(
 
         fun byId(id: String?): SoundPack? {
             if (id == null) return null
+            if (id.startsWith("mixed:")) {
+                val high = byId(id.removePrefix("mixed:").substringBefore("|")) ?: return null
+                val low = byId(id.substringAfter("|")) ?: return null
+                return mixed(high, low)
+            }
             Log.d("SoundPack", "Looking for SoundPack with id: $id: ${all().map { it.id }}")
             return all().find { it.id == id }
         }
 
         fun default(): SoundPack = BUILTIN_CLICK
+
+        // High sound (pitch 0) of one pack with the low sounds of another, id "mixed:<high>|<low>"
+        fun mixed(high: SoundPack, low: SoundPack): SoundPack {
+            if (high.id == low.id) return high
+            return SoundPack(
+                id = "mixed:${high.id}|${low.id}",
+                nameRes = high.nameRes,
+                type = high.type,
+                assets = high.assets.filter { it.pitch == 0 } + low.assets.filter { it.pitch != 0 }
+            )
+        }
     }
 }

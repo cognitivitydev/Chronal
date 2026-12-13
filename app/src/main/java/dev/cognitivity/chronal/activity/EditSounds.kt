@@ -70,8 +70,8 @@ class EditSounds: BaseActivity() {
 
     private val sounds = SoundPack.builtins().mapNotNull { pack ->
         val labelRes = pack.nameRes
-        val high = (pack.getSound(1) as? Sound.Resource)?.resId
-        val low = (pack.getSound(0) as? Sound.Resource)?.resId
+        val high = (pack.getSound(0) as? Sound.Resource)?.resId
+        val low = (pack.getSound(1) as? Sound.Resource)?.resId
         if(high != null && low != null) {
             SoundOption(pack.id, labelRes, high, low)
         } else null
@@ -112,6 +112,11 @@ class EditSounds: BaseActivity() {
         var selectedPackId by remember {
             mutableStateOf((ChronalApp.getInstance().metronome.tracks.first { it is ClickTrack } as ClickTrack).soundPack.id)
         }
+        // A mixed pack id is "mixed:<high pack>|<low pack>"
+        var selectedHighId by remember { mutableStateOf(selectedPackId.removePrefix("mixed:").substringBefore("|")) }
+        var selectedLowId by remember { mutableStateOf(selectedPackId.substringAfter("|")) }
+        var pendingHighId by remember { mutableStateOf(selectedHighId) }
+        var pendingLowId by remember { mutableStateOf(selectedLowId) }
         var selection by remember { mutableIntStateOf(0) }
 
         fun playResource(resId: Int) {
@@ -165,7 +170,8 @@ class EditSounds: BaseActivity() {
                     )
                     Spacer(Modifier.weight(1f))
 
-                    val selectedSound = sounds.firstOrNull { it.packId == selectedPackId } ?: sounds.first()
+                    val selectedSound = sounds.firstOrNull { it.packId == selectedHighId } ?: sounds.first()
+                    val selectedLowSound = sounds.firstOrNull { it.packId == selectedLowId } ?: sounds.first()
                     val highName = stringResource(selectedSound.labelRes)
                     FilledTonalButton(
                         modifier = Modifier.heightIn(ButtonDefaults.MinHeight)
@@ -183,13 +189,13 @@ class EditSounds: BaseActivity() {
                         Text(stringResource(R.string.edit_sounds_high, highName))
                     }
                     Spacer(Modifier.width(8.dp))
-                    val lowName = stringResource(selectedSound.labelRes)
+                    val lowName = stringResource(selectedLowSound.labelRes)
                     FilledTonalButton(
                         modifier = Modifier.heightIn(ButtonDefaults.MinHeight)
                             .align(Alignment.CenterVertically),
                         contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
                         onClick = {
-                            playResource(selectedSound.lowRes)
+                            playResource(selectedLowSound.lowRes)
                         }
                     ) {
                         Icon(
@@ -239,7 +245,15 @@ class EditSounds: BaseActivity() {
                             .clip(RoundedCornerShape(16.dp))
                             .background(if(selection == i) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface)
                             .clickable {
-                                selection = if(selection == i) -1 else i
+                                // Close only if this row is already chosen for both, otherwise choose both
+                                selection = if(selection == i && pendingHighId == sound.packId && pendingLowId == sound.packId) -1 else i
+                                if(selection == i) {
+                                    pendingHighId = sound.packId
+                                    pendingLowId = sound.packId
+                                } else {
+                                    pendingHighId = selectedHighId
+                                    pendingLowId = selectedLowId
+                                }
                             }
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -252,26 +266,28 @@ class EditSounds: BaseActivity() {
                         IconButton(
                             onClick = {
                                 selection = i
+                                pendingHighId = sound.packId
                                 playResource(sound.highRes)
                             }
                         ) {
                                 Icon(
-                                painter = painterResource(if(selectedPackId == sound.packId) R.drawable.baseline_volume_up_24 else R.drawable.outline_volume_up_24),
+                                painter = painterResource(if(pendingHighId == sound.packId) R.drawable.baseline_volume_up_24 else R.drawable.outline_volume_up_24),
                                 contentDescription = stringResource(R.string.generic_selected),
-                                tint = if(selectedPackId == sound.packId) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = if(pendingHighId == sound.packId) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         IconButton(
                             onClick = {
                                 selection = i
+                                pendingLowId = sound.packId
                                 playResource(sound.lowRes)
                             }
                         ) {
                                 Icon(
-                                painter = painterResource(if(selectedPackId == sound.packId) R.drawable.baseline_volume_up_24 else R.drawable.outline_volume_up_24),
+                                painter = painterResource(if(pendingLowId == sound.packId) R.drawable.baseline_volume_up_24 else R.drawable.outline_volume_up_24),
                                 contentDescription = stringResource(R.string.generic_selected),
-                                tint = if(selectedPackId == sound.packId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = if(pendingLowId == sound.packId) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -293,15 +309,19 @@ class EditSounds: BaseActivity() {
                             .padding(horizontal = 16.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(stringResource(sounds[selection].labelRes),
+                        val pendingHigh = stringResource((sounds.firstOrNull { it.packId == pendingHighId } ?: sounds[selection]).labelRes)
+                        val pendingLow = stringResource((sounds.firstOrNull { it.packId == pendingLowId } ?: sounds[selection]).labelRes)
+                        Text(if(pendingHighId == pendingLowId) pendingHigh
+                            else stringResource(R.string.edit_sounds_high, pendingHigh) + ", " + stringResource(R.string.edit_sounds_low, pendingLow),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         FilledTonalButton(onClick = {
-                            val selected = sounds[selection].packId
-                            selectedPackId = selected
-                            val pack = SoundPack.byId(selected) ?: SoundPack.default()
+                            val pack = SoundPack.mixed(SoundPack.byId(pendingHighId) ?: SoundPack.default(), SoundPack.byId(pendingLowId) ?: SoundPack.default())
+                            selectedPackId = pack.id
+                            selectedHighId = pendingHighId
+                            selectedLowId = pendingLowId
                             val metronome = ChronalApp.getInstance().metronome
                             metronome.tracks.forEach { track ->
                                 if(track is ClickTrack) track.soundPack = pack
