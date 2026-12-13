@@ -597,7 +597,7 @@ class RhythmEditorActivity : BaseActivity() {
                                 ) {
                                     Row(
                                         modifier = Modifier.weight(1f)
-                                            .padding(horizontal = 32.dp),
+                                            .padding(horizontal = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         IconButton(
@@ -642,7 +642,7 @@ class RhythmEditorActivity : BaseActivity() {
                                     }
                                     Row(
                                         modifier = Modifier.weight(1f)
-                                            .padding(horizontal = 32.dp),
+                                            .padding(horizontal = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         IconButton(
@@ -1601,7 +1601,7 @@ class RhythmEditorActivity : BaseActivity() {
                     ) {
                         Row(
                             modifier = Modifier.weight(1f)
-                                .padding(horizontal = 32.dp),
+                                .padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(
@@ -1642,7 +1642,7 @@ class RhythmEditorActivity : BaseActivity() {
                         }
                         Row(
                             modifier = Modifier.weight(1f)
-                                .padding(horizontal = 32.dp),
+                                .padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(

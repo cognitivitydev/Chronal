@@ -84,8 +84,11 @@ object MusicFont {
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val fontSize = this@BoxWithConstraints.maxHeight.toSp()
-                    val width = maxHeight / 4
+                    // Digits are 1/3.5 em apart and 0.36 em wide. Shrink them to fit the width; they may
+                    // reach 12dp into the empty edge of neighbouring arrow buttons.
+                    val size = minOf(maxHeight, (maxWidth + 24.dp) * 0.9f / ((glyphs.size - 1) / 3.5f + 0.36f))
+                    val fontSize = size.toSp()
+                    val width = size / 4
 
                     val textStyle = TextStyle(
                         fontSize = fontSize,
@@ -96,8 +99,8 @@ object MusicFont {
 
                     Row(
                         horizontalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxSize()
-                            .offset(x = width * 0.75f * (if(ltr) -1 else 1), y = (-maxHeight/3))
+                        modifier = Modifier.fillMaxHeight().wrapContentWidth(unbounded = true)
+                            .offset(x = width * 0.75f * (if(ltr) -1 else 1), y = (maxHeight/2 - size*5f/6f))
                     ) {
                         glyphs.forEach {
                             Text(it.toString(), style = textStyle, color = color,
