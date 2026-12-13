@@ -30,6 +30,7 @@ import be.tarsos.dsp.AudioProcessor
 import be.tarsos.dsp.io.android.AudioDispatcherFactory
 import be.tarsos.dsp.pitch.PitchDetectionHandler
 import be.tarsos.dsp.pitch.PitchProcessor
+import be.tarsos.dsp.util.ConcurrencyUtils
 import dev.cognitivity.chronal.ChronalApp
 import dev.cognitivity.chronal.round
 import dev.cognitivity.chronal.settings.Settings
@@ -81,6 +82,9 @@ class Tuner {
         if (ActivityCompat.checkSelfPermission(ChronalApp.getInstance(), Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             throw IllegalStateException("Tuner is missing RECORD_AUDIO permission")
         }
+        // Prevent multithreading for FFT, thread pool handling is slower than just doing the tiny workload in the audio thread.
+        // Also, on some devices a pool thread occasionally misses the hand-off, freezing the tuner for 60 seconds.
+        ConcurrencyUtils.setNumberOfThreads(1)
         dispatcher = AudioDispatcherFactory.fromDefaultMicrophone(22050, 4096, 3072)
         dispatcher.addAudioProcessor(pitchProcessor)
         audioThread = Thread(dispatcher, "Audio Thread")
