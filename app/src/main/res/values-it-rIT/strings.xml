@@ -51,7 +51,7 @@
     <string name="generic_pause">Pausa</string>
     <string name="generic_picker_input_time">Inserimento tempo</string>
     <string name="generic_picker_select_time">Seleziona tempo</string>
-    <string name="generic_picker_switch_to_input">Passa all’inserimento testo</string>
+    <string name="generic_picker_switch_to_input">Passa all\'inserimento testo</string>
     <string name="generic_picker_switch_to_picker">Passa al selettore</string>
     <string name="generic_play">Play</string>
     <string name="generic_refresh">Ricarica</string>
@@ -81,6 +81,7 @@
     <string name="page_settings_app_info">Info app</string>
     <string name="page_settings_color_scheme">Schema di colori</string>
     <string name="page_settings_developer_options">Opzioni sviluppatore</string>
+    <string name="page_settings_start_screen">Schermata iniziale</string>
     <string name="page_settings_feedback">Feedback</string>
     <string name="page_settings_note_locale">Notazione</string>
     <string name="page_settings_notifications">Notifiche</string>
@@ -92,6 +93,8 @@
     <string name="metronome_bpm">BPM</string>
     <string name="metronome_track_list">Tracce (%1$d)</string>
     <string name="metronome_track_add">Aggiungi traccia</string>
+    <string name="metronome_track_add_click">Aggiungi traccia click</string>
+    <string name="metronome_track_add_audio">Aggiungi traccia audio</string>
     <string name="metronome_tempo_unknown">Sconosciuto</string>
     <string name="metronome_tempo_controls">Controlli del tempo</string>
     <string name="metronome_input_manual">Manuale</string>
@@ -194,6 +197,17 @@
     <string name="track_settings_switch_text">Il cambio di editor reimposterà tutte le modifiche apportate. Questo non può essere annullato.</string>
     <string name="track_settings_switch_simple">Passa all\'editor semplice</string>
     <string name="track_settings_switch_advanced">Passa all\'editor avanzato</string>
+    <string name="audio_track_editor_no_file">Nessun file selezionato</string>
+    <string name="audio_track_editor_file_select">Seleziona file</string>
+    <string name="audio_track_editor_speed_adjust">Regola velocità automaticamente</string>
+    <string name="audio_track_editor_speed_adjust_description">Regola la velocità di questa traccia per corrispondere al tempo del metronomo.</string>
+    <string name="audio_track_editor_tempo">Tempo del brano</string>
+    <string name="audio_track_editor_volume">Volume</string>
+    <string name="audio_track_editor_volume_value">%1$d%%</string>
+    <string name="audio_track_editor_loop">Ripeti</string>
+    <string name="audio_track_editor_trim">Taglia audio</string>
+    <string name="audio_track_editor_trim_start">Taglia inizio</string>
+    <string name="audio_track_editor_trim_end">Taglia fine</string>
     <string name="tuner_concert_pitch">Concerto</string>
     <string name="tuner_concert_pitch_short">Con.</string>
     <string name="tuner_microphone_disabled">L\'accesso al microfono è disabilitato</string>
@@ -291,8 +305,8 @@
     <string name="settings_translations_contribute">Contribuisci</string>
     <string name="settings_translations_suggest">Suggerisci un\'altra lingua</string>
     <string name="settings_translations_contributors">%1$s traduttori:</string>
-    <string name="settings_language_default_english">Questa lingua è incompleta. Il testo che non è stato ancora tradotto sarà in l\'inglese.</string>
-    <string name="settings_language_apply_error">Selezione di “$1%snon riuscita”; ritorno a “$2%s”…</string>
+    <string name="settings_language_default_english">Questa lingua è incompleta. Il testo che non è stato ancora tradotto sarà in inglese.</string>
+    <string name="settings_language_apply_error">Selezione di \"$1%s\" non riuscita; ritorno a \"$2%s\"…</string>
     <string name="settings_language_system">Predefinito di sistema</string>
     <string name="settings_menu_help">Aiuto</string>
     <string name="settings_menu_open_source_credits">Riconoscimenti open source</string>
@@ -364,10 +378,13 @@
     <string name="setting_description_high_contrast">Abilita la modalità ad alto contrasto per il metronomo a schermo intero.</string>
     <string name="setting_description_no_animation">Disabilita l\'animazione a schermo intero quando si usa la modalità a schermo intero. Può essere difficile da guardare in tempi più alti, ma è migliore a distanza.</string>
     <string name="setting_description_tempo_markings">Personalizza i segni di tempo per gli intervalli BPM.</string>
-    <string name="setting_description_tuner_frequency">Cambia la frequenza di riferimento per la regolazione (A4).\n• Regolazione standard: 440 Hz\n• Regolazione barocca: 415 Hz\n• Regolazione classica: 430 Hz</string>
+    <string name="setting_description_tuner_frequency">Cambia la frequenza di riferimento per la regolazione (A4).
+• Regolazione standard: 440 Hz
+• Regolazione barocca: 415 Hz
+• Regolazione classica: 430 Hz</string>
     <string name="setting_description_show_octave">Mostra l\'ottava della nota suonata (per esempio \"C4\").</string>
     <string name="setting_description_transpose_notes">Mostra la nota trasposta per lo strumento principale, oltre alla frequenza reale</string>
-    <string name="setting_description_string_tuner">Cambia la visualizzazione del l\'accordatore quando viene selezionato uno strumento a corde.</string>
+    <string name="setting_description_string_tuner">Cambia la visualizzazione dell\'accordatore quando viene selezionato uno strumento a corde.</string>
     <string name="setting_description_audio_threshold">Regola la soglia di rilevamento note. Diminuiscila se le note non vengono rilevate.</string>
     <string name="setting_description_accidentals">Cambia quali alterazioni vengono mostrate.</string>
     <string name="setting_description_note_names">Cambia i nomi delle note in solfeggio.</string>
@@ -385,7 +402,7 @@
     <string name="setting_description_metronome_gesture_tap">Tocca ovunque per riprodurre o mettere in pausa</string>
     <string name="setting_description_metronome_gesture_hold">Tieni premuto ovunque per battere il tempo</string>
     <string name="setting_description_fullscreen_warning">Mostra avviso quando si entra per la prima volta a schermo intero.</string>
-    <string name="setting_description_tuner_layout">Cambia la dimensione del l\'accordatore per schermi grandi.</string>
+    <string name="setting_description_tuner_layout">Cambia la dimensione dell\'accordatore per schermi grandi.</string>
     <string name="setting_description_version">Ultima versione installata.</string>
     <string name="setting_description_raw">Mostra tutte le impostazioni nel formato grezzo.</string>
     <string name="setting_description_practice_reminder_notification">Invia un promemoria all\'ora specificata se non hai aperto l\'app nell\'ultimo giorno.</string>
@@ -419,9 +436,15 @@
     <string name="help_metronome_edit_rhythm_title">Come faccio a modificare il ritmo?</string>
     <string name="help_metronome_edit_rhythm">Per cambiare il ritmo, tocca il tasto con tempo e battiti. Il tasto sinistro è per il ritmo primario, il destro per uno secondario. Scegli l\'editor semplice (opzioni limitate) o quello avanzato (interfaccia simile a uno spartito).</string>
     <string name="help_metronome_edit_rhythm_simple_title">Come faccio a usare l\'editor semplice?</string>
-    <string name="help_metronome_edit_rhythm_simple">L\'editor semplice permette di modificare rapidamente il ritmo del metronomo. Puoi cambiare l\'indicazione di tempo, aggiungere o togliere battiti e modificarne l\'accento.\n\nPer cambiare l\'indicazione di tempo, aggiungi o sottrai battiti per il numeratore, e cambia il tipo di battito per il denominatore (la semiminima = 4). Alcune indicazioni potrebbero non essere compatibili con il valore del battito selezionato.\n\nPer modificare i battiti, clicca sulla scheda \"Battito\". Qui puoi cambiare la durata di ogni battito e il loro accento. L\'accento regola l\'intensità: i battiti con accento forte hanno vibrazione più intensa, altezza maggiore e indicatore più grande. Alcuni battiti potrebbero non essere compatibili con l\'indicazione di tempo.\n\nL\'editor semplice ha opzioni limitate. Puoi passare all\'editor avanzato in fondo al riquadro.</string>
+    <string name="help_metronome_edit_rhythm_simple">L\'editor semplice permette di modificare rapidamente il ritmo del metronomo. Puoi cambiare l\'indicazione di tempo, aggiungere o togliere battiti e modificarne l\'accento.
+Per cambiare l\'indicazione di tempo, aggiungi o sottrai battiti per il numeratore, e cambia il tipo di battito per il denominatore (la semiminima = 4). Alcune indicazioni potrebbero non essere compatibili con il valore del battito selezionato.
+Per modificare i battiti, clicca sulla scheda \"Battito\". Qui puoi cambiare la durata di ogni battito e il loro accento. L\'accento regola l\'intensità: i battiti con accento forte hanno vibrazione più intensa, altezza maggiore e indicatore più grande. Alcuni battiti potrebbero non essere compatibili con l\'indicazione di tempo.
+L\'editor semplice ha opzioni limitate. Puoi passare all\'editor avanzato in fondo al riquadro.</string>
     <string name="help_metronome_edit_rhythm_advanced_title">Come faccio a usare l\'editor avanzato?</string>
-    <string name="help_metronome_edit_rhythm_advanced">L\'editor avanzato ti consente di modificare il ritmo con un\'interfaccia simile a una notazione musicale. A differenza dell\'editor semplice, puoi aggiungere più misure, cambiare l\'indicazione di tempo di ogni misura e aggiungere o rimuovere battiti.\n\nPer cambiare l\'indicazione di una misura, clicca sul tempo stesso (se visibile) o usa il pulsante nella barra strumenti. Per modificare una nota, cliccaci sopra e seleziona il tipo di nota dalla barra. Puoi passare tra note e pause in basso, e regolare l\'accento delle note inserite all\'estrema destra della barra. Le note con accento forte hanno la gamba verso l\'alto, quelle con accento debole verso il basso. Le note possono avere fino a due punti per aumentare la durata: seleziona una nota e clicca su \'Attiva/disattiva punto\' per ciclare tra zero, uno e due punti (se compatibili). Puoi anche aggiungere terzine cliccando su \'Aggiungi terzina\' e selezionando un rapporto (la maggior parte delle terzine usa 3:2). Per rimuoverle, seleziona una nota all\'interno e clicca su \'Rimuovi terzina\'.\n\nPer ascoltare l\'anteprima, clicca sul pulsante play in basso a destra. Puoi anche cambiare il BPM con il pulsante accanto, e modificare il valore del battito nello stesso menu.\n\nPuoi tornare all\'editor semplice in qualsiasi momento, ma questo rimuoverà tutte le modifiche fatte nell\'editor avanzato.</string>
+    <string name="help_metronome_edit_rhythm_advanced">L\'editor avanzato ti consente di modificare il ritmo con un\'interfaccia simile a una notazione musicale. A differenza dell\'editor semplice, puoi aggiungere più misure, cambiare l\'indicazione di tempo di ogni misura e aggiungere o rimuovere battiti.
+Per cambiare l\'indicazione di una misura, clicca sul tempo stesso (se visibile) o usa il pulsante nella barra strumenti. Per modificare una nota, cliccaci sopra e seleziona il tipo di nota dalla barra. Puoi passare tra note e pause in basso, e regolare l\'accento delle note inserite all\'estrema destra della barra. Le note con accento forte hanno la gamba verso l\'alto, quelle con accento debole verso il basso. Le note possono avere fino a due punti per aumentare la durata: seleziona una nota e clicca su \'Attiva/disattiva punto\' per ciclare tra zero, uno e due punti (se compatibili). Puoi anche aggiungere terzine cliccando su \'Aggiungi terzina\' e selezionando un rapporto (la maggior parte delle terzine usa 3:2). Per rimuoverle, seleziona una nota all\'interno e clicca su \'Rimuovi terzina\'.
+Per ascoltare l\'anteprima, clicca sul pulsante play in basso a destra. Puoi anche cambiare il BPM con il pulsante accanto, e modificare il valore del battito nello stesso menu.
+Puoi tornare all\'editor semplice in qualsiasi momento, ma questo rimuoverà tutte le modifiche fatte nell\'editor avanzato.</string>
     <string name="help_tuner_detection_title">Perché l\'accordatore non rileva le mie note?</string>
     <string name="help_tuner_detection">L\'accordatore usa il microfono del dispositivo per rilevare le note. Assicurati di aver concesso l\'accesso al microfono all\'app. Inoltre, l\'accordatore cerca di rimuovere il rumore di fondo filtrando i suoni più deboli. Puoi regolare la soglia audio nelle impostazioni per renderlo più o meno sensibile. Quando l\'accordatore rileva una nota, mostrerà la soglia minima. Puoi usare questo valore per regolare la soglia audio nelle impostazioni.</string>
     <string name="help_tuner_transpose_title">Come posso trasporre al mio strumento?</string>
@@ -430,7 +453,7 @@
     <string name="credits_contributors">Collaboratori</string>
     <string name="credits_ludwig_description">Registrato tutti i suoni metronomi fisici inclusi.</string>
     <string name="credits_tarsos_contributors_other">\ e altri 19 contributori</string>
-    <string name="credits_tarsos_description">Libreria di elaborazione audio per Java, utilizzata per il l\'accordatore.</string>
+    <string name="credits_tarsos_description">Libreria di elaborazione audio per Java, utilizzata per l\'accordatore.</string>
     <string name="fullscreen_setting_description_animation">Può essere difficile da guardare a tempi più alti, ma è migliore a distanza.</string>
     <string name="fullscreen_setting_description_contrast">Aumenta il contrasto dello sfondo per una migliore visibilità.</string>
     <string name="fullscreen_setting_name_animation">Disabilita animazioni</string>
