@@ -355,10 +355,10 @@ fun PitchGraph(pitch: Pitch, tuner: Tuner?, closestString: Pitch?) {
 @Composable
 fun PitchPointer(cents: Float, tuner: Tuner?, modifier: Modifier = Modifier) {
     val shapeA = remember {
-        RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f)
+        RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f).normalized()
     }
     val shapeB = remember {
-        RoundedPolygon.circle(12)
+        RoundedPolygon.circle(12).normalized()
     }
     val morph = remember {
         Morph(shapeA, shapeB)
@@ -439,7 +439,8 @@ fun PitchPointer(cents: Float, tuner: Tuner?, modifier: Modifier = Modifier) {
         val yOffsetPadded = yOffset.coerceIn(yMin, yMax)
 
         Box(
-            modifier = Modifier.offset(x = -(80).dp, y = yOffsetPadded - 80.dp)
+            modifier = Modifier
+                .offset(x = -(80).dp, y = yOffsetPadded - 80.dp)
                 .align(Alignment.TopCenter)
                 .clip(
                     MorphedShape(

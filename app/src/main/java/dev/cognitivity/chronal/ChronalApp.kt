@@ -53,6 +53,7 @@ class ChronalApp : Application() {
             metronome = Metronome(
                 context = applicationContext,
                 bpm = Settings.getBpm(),
+                volume = Settings.VOLUME.get(),
                 tracks = tracks.toMutableList()
             )
 

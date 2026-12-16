@@ -55,7 +55,7 @@ object MetronomeCategory : SettingsCategory(
             meta = SettingMeta(R.string.setting_name_show_subdivisions),
             setting = Settings.SHOW_SUBDIVISIONS
         ),
-        SettingItem.SubCategoryHeader(R.string.metronome_option_fullscreen_mode),
+        SettingItem.SubCategoryHeader(R.string.metronome_shortcut_fullscreen_mode),
         SettingItem.Switch(
             meta = SettingMeta(R.string.setting_name_high_contrast),
             setting = Settings.HIGH_CONTRAST
@@ -64,5 +64,9 @@ object MetronomeCategory : SettingsCategory(
             meta = SettingMeta(R.string.setting_name_no_animation),
             setting = Settings.NO_ANIMATION
         ),
+        SettingItem.PageLink(
+            meta = SettingMeta(R.string.page_settings_favorite_shortcut),
+            pageId = "shortcut"
+        )
     )
 )

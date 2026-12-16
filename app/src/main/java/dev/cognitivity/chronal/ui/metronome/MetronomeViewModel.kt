@@ -31,6 +31,7 @@ import dev.cognitivity.chronal.activity.vibratorManager
 import dev.cognitivity.chronal.metronome.tracks.ClickTrack
 import dev.cognitivity.chronal.metronome.tracks.MetronomeTrack
 import dev.cognitivity.chronal.settings.Settings
+import dev.cognitivity.chronal.settings.types.consts.MetronomeDisplayMode
 import dev.cognitivity.chronal.settings.types.json.metronome.MetronomeConfigAudioTrack
 import dev.cognitivity.chronal.settings.types.json.metronome.MetronomeConfigClickTrack
 import kotlinx.coroutines.CoroutineScope
@@ -39,13 +40,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-enum class DisplayMode {
-    CLOCK,
-    CONDUCTOR,
-    GRID,
-    PIE
-}
 
 class MetronomeViewModel: ViewModel() {
     private val metronome = ChronalApp.getInstance().metronome
@@ -56,14 +50,17 @@ class MetronomeViewModel: ViewModel() {
     private val _tracks = MutableStateFlow<List<MetronomeTrack>>(emptyList())
     val tracks: StateFlow<List<MetronomeTrack>> = _tracks.asStateFlow()
 
-    private val _settingsExpanded = MutableStateFlow(false)
-    val settingsExpanded: StateFlow<Boolean> = _settingsExpanded.asStateFlow()
+    private val _shortcutMenuExpanded = MutableStateFlow(false)
+    val shortcutMenuExpanded: StateFlow<Boolean> = _shortcutMenuExpanded.asStateFlow()
+
+    private val _soundSettingsExpanded = MutableStateFlow(false)
+    val soundSettingsExpanded: StateFlow<Boolean> = _soundSettingsExpanded.asStateFlow()
 
     private val _modesExpanded = MutableStateFlow(false)
     val modesExpanded: StateFlow<Boolean> = _modesExpanded.asStateFlow()
 
-    private val _displayMode = MutableStateFlow(DisplayMode.CLOCK)
-    val displayMode: StateFlow<DisplayMode> = _displayMode.asStateFlow()
+    private val _displayMode = MutableStateFlow(MetronomeDisplayMode.CLOCK)
+    val displayMode: StateFlow<MetronomeDisplayMode> = _displayMode.asStateFlow()
 
     private val _fullscreenMode = MutableStateFlow(false)
     val fullscreenMode: StateFlow<Boolean> = _fullscreenMode.asStateFlow()
@@ -82,6 +79,8 @@ class MetronomeViewModel: ViewModel() {
 
     private val _lastTapTime = MutableStateFlow(0L)
     val lastTapTime: StateFlow<Long> = _lastTapTime.asStateFlow()
+
+    val audioTrack = metronome.audioTrack
 
     init {
         syncMetronomeState()
@@ -173,9 +172,10 @@ class MetronomeViewModel: ViewModel() {
         }
     }
 
-    fun setSettingsExpanded(newValue: Boolean) { _settingsExpanded.value = newValue }
+    fun setShortcutMenuExpanded(newValue: Boolean) { _shortcutMenuExpanded.value = newValue }
+    fun setSoundSettingsExpanded(newValue: Boolean) { _soundSettingsExpanded.value = newValue }
     fun setModesExpanded(newValue: Boolean) { _modesExpanded.value = newValue }
-    fun setDisplayMode(newValue: DisplayMode) { _displayMode.value = newValue }
+    fun setDisplayMode(newValue: MetronomeDisplayMode) { _displayMode.value = newValue }
     fun setFullscreenMode(newValue: Boolean) { _fullscreenMode.value = newValue }
     fun setFlipConductor(newValue: Boolean) { _flipConductor.value = newValue }
     fun setShowBpmDialog(newValue: Boolean) { _showBpmDialog.value = newValue }

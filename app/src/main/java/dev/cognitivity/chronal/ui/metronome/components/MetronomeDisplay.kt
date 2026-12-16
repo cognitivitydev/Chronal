@@ -19,26 +19,17 @@
 package dev.cognitivity.chronal.ui.metronome.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.*
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import dev.cognitivity.chronal.R
 import dev.cognitivity.chronal.metronome.Metronome
-import dev.cognitivity.chronal.ui.metronome.DisplayMode
+import dev.cognitivity.chronal.settings.types.consts.MetronomeDisplayMode
 import dev.cognitivity.chronal.ui.metronome.MetronomeViewModel
 import dev.cognitivity.chronal.ui.metronome.pages.CircularDisplay
 import dev.cognitivity.chronal.ui.metronome.pages.ConductorDisplay
@@ -46,7 +37,6 @@ import dev.cognitivity.chronal.ui.metronome.pages.CountInDisplay
 import dev.cognitivity.chronal.ui.metronome.pages.GridDisplay
 import dev.cognitivity.chronal.ui.metronome.pages.PieDisplay
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MetronomeDisplay(
     viewModel: MetronomeViewModel,
@@ -64,37 +54,10 @@ fun MetronomeDisplay(
             CountInDisplay(metronome)
         } else {
             when(displayMode) {
-                DisplayMode.CLOCK -> CircularDisplay(viewModel, tracks)
-                DisplayMode.CONDUCTOR -> ConductorDisplay(viewModel, metronome, tracks)
-                DisplayMode.GRID -> GridDisplay(viewModel, tracks)
-                DisplayMode.PIE -> PieDisplay(viewModel, tracks)
-            }
-            Row(
-                modifier = Modifier.align(Alignment.TopStart),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                DisplaySelector(viewModel)
-
-                if(displayMode == DisplayMode.CONDUCTOR) {
-                    IconToggleButton(
-                        checked = viewModel.flipConductor.collectAsState().value,
-                        onCheckedChange = { viewModel.setFlipConductor(it) }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.outline_flip_24),
-                            contentDescription = stringResource(R.string.metronome_conductor_flip)
-                        )
-                    }
-                }
-            }
-            IconButton(
-                onClick = { viewModel.setFullscreenMode(true) },
-                modifier = Modifier.align(Alignment.BottomEnd)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_fullscreen_24),
-                    contentDescription = stringResource(R.string.generic_fullscreen)
-                )
+                MetronomeDisplayMode.CLOCK -> CircularDisplay(viewModel, tracks)
+                MetronomeDisplayMode.CONDUCTOR -> ConductorDisplay(viewModel, metronome, tracks)
+                MetronomeDisplayMode.GRID -> GridDisplay(viewModel, tracks)
+                MetronomeDisplayMode.PIE -> PieDisplay(viewModel, tracks)
             }
         }
         if(metronome.preparing) {
@@ -106,76 +69,6 @@ fun MetronomeDisplay(
                     progress = { metronome.preparationProgress },
                     modifier = Modifier.align(Alignment.Center)
                 )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun DisplaySelector(viewModel: MetronomeViewModel) {
-    val modes = listOf(
-        R.string.metronome_display_clock to R.drawable.outline_timelapse_24,
-        R.string.metronome_display_conductor to R.drawable.outline_person_24,
-        R.string.metronome_display_grid to R.drawable.outline_apps_24,
-        R.string.metronome_display_pie to R.drawable.outline_donut_large_24
-    )
-
-    val displayMode by viewModel.displayMode.collectAsState()
-
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(stringResource(R.string.metronome_switch_display_mode)) } },
-        state = rememberTooltipState(),
-    ) {
-        IconButton(
-            onClick = { viewModel.setModesExpanded(true) }
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.outline_browse_24),
-                contentDescription = null
-            )
-        }
-        DropdownMenuPopup(
-            expanded = viewModel.modesExpanded.collectAsState().value,
-            onDismissRequest = { viewModel.setModesExpanded(false) },
-        ) {
-            DropdownMenuGroup(
-                shapes = MenuDefaults.groupShape(0, 1),
-            ) {
-                MenuDefaults.Label {
-                    Text(
-                        stringResource(R.string.metronome_switch_display_mode),
-                        modifier = Modifier.padding(end = 16.dp)
-                    )
-                }
-                HorizontalDivider(
-                    modifier = Modifier.padding(MenuDefaults.HorizontalDividerPadding)
-                )
-                for((index, mode) in modes.withIndex()) {
-                    val (string, icon) = mode
-
-                    DropdownMenuItem(
-                        text = { Text(stringResource(string)) },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(icon),
-                                modifier = Modifier.size(MenuDefaults.LeadingIconSize),
-                                contentDescription = null
-                            )
-                        },
-                        checkedLeadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                modifier = Modifier.size(MenuDefaults.LeadingIconSize),
-                                contentDescription = null
-                            )
-                        },
-                        checked = displayMode.ordinal == index,
-                        onCheckedChange = { viewModel.setDisplayMode(DisplayMode.entries[index]) },
-                        shapes = MenuDefaults.itemShape(index, modes.size),
-                    )
-                }
             }
         }
     }

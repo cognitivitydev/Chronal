@@ -187,7 +187,10 @@ fun TrackList(viewModel: MetronomeViewModel, modifier: Modifier = Modifier) {
                     DropdownMenuPopup(
                         expanded = newTrackExpanded,
                         onDismissRequest = { newTrackExpanded = false },
-                        offset = DpOffset(0.dp, 8.dp)
+                        popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
+                            dropdownMenuAnchorPosition = MenuAnchorPosition.Below,
+                            offset = DpOffset(0.dp, 8.dp)
+                        )
                     ) {
                         DropdownMenuGroup(
                             containerColor = MenuDefaults.groupVibrantContainerColor,
@@ -202,7 +205,7 @@ fun TrackList(viewModel: MetronomeViewModel, modifier: Modifier = Modifier) {
                                         contentDescription = null
                                     )
                                 },
-                                colors = MenuDefaults.selectableItemVibrantColors(),
+                                colors = MenuDefaults.itemVibrantColors(),
                                 shape = MenuDefaults.itemShape(0, 2).shape,
                                 onClick = {
                                     newTrackExpanded = false
@@ -218,7 +221,7 @@ fun TrackList(viewModel: MetronomeViewModel, modifier: Modifier = Modifier) {
                                         contentDescription = null
                                     )
                                 },
-                                colors = MenuDefaults.selectableItemVibrantColors(),
+                                colors = MenuDefaults.itemVibrantColors(),
                                 shape = MenuDefaults.itemShape(1, 2).shape,
                                 onClick = {
                                     newTrackExpanded = false

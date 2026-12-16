@@ -75,11 +75,34 @@ class Metronome(
     private val context: Context,
     private val sendNotifications: Boolean = true,
     bpm: Float = 60f,
+    volume: Float = 1.0f,
     tracks: MutableList<MetronomeTrack>
 ) : BroadcastReceiver() {
 
     private val sampleRate = 48000
-    private var audioTrack = getAudioTrack()
+    var audioTrack = AudioTrack.Builder()
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
+        )
+        .setAudioFormat(
+            AudioFormat.Builder()
+                .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+                .setSampleRate(sampleRate)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .build()
+        )
+        .setBufferSizeInBytes(AudioTrack.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT))
+        .setTransferMode(AudioTrack.MODE_STREAM).apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+            }
+        }
+        .build().apply {
+            setVolume(volume)
+        }
     private val frameSize = 256
     private var writeHeadSample = 0L
 
@@ -221,30 +244,6 @@ class Metronome(
         _countInActive.value = false
 
         if (sendNotifications) sendRunningNotification()
-    }
-
-    private fun getAudioTrack(): AudioTrack {
-        return AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build()
-            )
-            .setBufferSizeInBytes(AudioTrack.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT))
-            .setTransferMode(AudioTrack.MODE_STREAM).apply {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
-                }
-            }
-            .build()
     }
 
     private val audioRunnable: Runnable = Runnable {

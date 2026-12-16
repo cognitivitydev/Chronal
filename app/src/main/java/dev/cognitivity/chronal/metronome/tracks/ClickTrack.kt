@@ -18,22 +18,18 @@
 
 package dev.cognitivity.chronal.metronome.tracks
 
-import android.content.Context
-import android.os.Build
-import android.os.CombinedVibration
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.os.VibratorManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.cognitivity.chronal.ChronalApp
+import dev.cognitivity.chronal.metronome.VibrationPlayer
 import dev.cognitivity.chronal.metronome.sound.SoundPack
 import dev.cognitivity.chronal.metronome.sound.SoundType
 import dev.cognitivity.chronal.rhythm.metronome.Beat
 import dev.cognitivity.chronal.rhythm.metronome.Rhythm
 import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmAtom
 import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmTuplet
+import dev.cognitivity.chronal.settings.Settings
+import dev.cognitivity.chronal.settings.types.consts.VibrationStrength
 import dev.cognitivity.chronal.settings.types.json.SimpleRhythm
 import dev.cognitivity.chronal.settings.types.json.metronome.MetronomeConfigClickTrack
 import dev.cognitivity.chronal.settings.types.json.metronome.TrackColor
@@ -129,22 +125,9 @@ class ClickTrack(
     fun vibrate(beat: Beat) {
         if(!this.vibrate || beat.duration < 0f) return
 
+        val strength = VibrationStrength.fromDuration(Settings.VIBRATION.get())
         val strong = if(soundPack.type == SoundType.ATONAL) beat.pitch == 0 else false
 
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val vibration = if(strong) {
-                VibrationEffect.createOneShot(10, 255)
-            } else {
-                VibrationEffect.createOneShot(3, 255)
-            }
-
-            val vibratorManager = ChronalApp.getInstance().getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-            vibratorManager.vibrate(CombinedVibration.createParallel(vibration))
-        } else {
-            val milliseconds = if(strong) 10L else 3L
-
-            val vibrator = ChronalApp.getInstance().getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            vibrator.vibrate(milliseconds)
-        }
+        VibrationPlayer.send(strength, if(strong) 1f else 0.5f)
     }
 }

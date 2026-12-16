@@ -31,6 +31,7 @@ import dev.cognitivity.chronal.ui.settings.screens.appinfo.SchemePage
 import dev.cognitivity.chronal.ui.settings.screens.appinfo.StartScreenPage
 import dev.cognitivity.chronal.ui.settings.screens.language.LanguagePage
 import dev.cognitivity.chronal.ui.settings.screens.metronome.GesturesPage
+import dev.cognitivity.chronal.ui.settings.screens.metronome.ShortcutPage
 import dev.cognitivity.chronal.ui.settings.screens.notifications.PracticeReminderPage
 import dev.cognitivity.chronal.ui.settings.screens.tuner.A4FrequencyPage
 import dev.cognitivity.chronal.ui.settings.screens.tuner.AccidentalsPage
@@ -47,6 +48,7 @@ object SettingsLayout {
 
     val pages = listOf(
         GesturesPage,
+        ShortcutPage,
         A4FrequencyPage,
         NoteLocalePage,
         AccidentalsPage,

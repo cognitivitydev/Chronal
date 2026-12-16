@@ -1,6 +1,6 @@
 /*
  * Chronal: Metronome app for Android
- * Copyright (C) 2025  cognitivity
+ * Copyright (C) 2025-2026  cognitivity
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,9 +40,10 @@ class MorphedShape(
     ): Outline {
         val matrix = Matrix()
 
-        matrix.scale(size.width / 2f, size.height / 2f)
-        matrix.translate(1f, 1f)
+        matrix.scale(size.width, size.height)
+        matrix.translate(0.5f, 0.5f)
         matrix.rotateZ(rotation)
+        matrix.translate(-0.5f, -0.5f)
 
         val path = morph.toPath(progress = percentage).asComposePath()
         path.transform(matrix)

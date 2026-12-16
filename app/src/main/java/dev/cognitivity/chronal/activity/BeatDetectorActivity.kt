@@ -1,6 +1,6 @@
 /*
  * Chronal: Metronome app for Android
- * Copyright (C) 2025  cognitivity
+ * Copyright (C) 2025-2026  cognitivity
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -268,10 +268,10 @@ class BeatDetectorActivity : BaseActivity() {
         }
 
         val shapeA = remember {
-            RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f)
+            RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f).normalized()
         }
         val shapeB = remember {
-            RoundedPolygon.circle(12)
+            RoundedPolygon.circle(12).normalized()
         }
         val morph = remember {
             Morph(shapeA, shapeB)

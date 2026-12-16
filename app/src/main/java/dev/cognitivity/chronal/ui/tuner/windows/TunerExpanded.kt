@@ -342,10 +342,10 @@ fun PitchPointerHorizontal(pitch: Pitch, tuner: Tuner?, closestString: Pitch?) {
         else pitch.cents - (closestString.toMidi() - pitch.toMidi()) * 100
 
     val shapeA = remember {
-        RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f)
+        RoundedPolygon.star(12, rounding = CornerRounding(0.2f), radius = 1.8f).normalized()
     }
     val shapeB = remember {
-        RoundedPolygon.circle(12)
+        RoundedPolygon.circle(12).normalized()
     }
     val morph = remember {
         Morph(shapeA, shapeB)

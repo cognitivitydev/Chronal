@@ -28,7 +28,10 @@ import dev.cognitivity.chronal.settings.types.IntSetting
 import dev.cognitivity.chronal.settings.types.JsonSetting
 import dev.cognitivity.chronal.settings.types.LongSetting
 import dev.cognitivity.chronal.settings.types.StringSetting
+import dev.cognitivity.chronal.settings.types.consts.MetronomeDisplayMode
+import dev.cognitivity.chronal.settings.types.consts.ShortcutOption
 import dev.cognitivity.chronal.settings.types.consts.StartScreen
+import dev.cognitivity.chronal.settings.types.consts.VibrationStrength
 import dev.cognitivity.chronal.settings.types.json.ColorScheme
 import dev.cognitivity.chronal.settings.types.json.Instrument
 import dev.cognitivity.chronal.settings.types.json.Instruments
@@ -72,6 +75,7 @@ object Settings {
     val GESTURE_TAP_ENABLED = BooleanSetting("gesture_tap_enabled", true)
     val GESTURE_HOLD_ENABLED = BooleanSetting("gesture_hold_enabled", true)
     val GESTURE_HOLD_DURATION = IntSetting("gesture_hold_duration", 1500)
+    val FAVORITE_SHORTCUT = IntSetting("favorite_shortcut", ShortcutOption.CHANGE_DISPLAY.ordinal)
 
     // Tuner
     val TUNER_FREQUENCY = IntSetting("tuner_frequency", 440)
@@ -123,6 +127,9 @@ object Settings {
         deserializer = { json -> json.asJsonArray.map { MetronomePreset.fromJson(it.asJsonObject) }.toMutableList() }
     )
     val FULLSCREEN_WARNING = BooleanSetting("fullscreen_warning", true)
+    val VOLUME = FloatSetting("volume", 1.0f)
+    val VIBRATION = LongSetting("vibration", VibrationStrength.MEDIUM.duration)
+    val LAST_DISPLAY_MODE = IntSetting("last_display_mode", MetronomeDisplayMode.CLOCK.ordinal)
 
     val VERSION = StringSetting("version", "0.0.0")
     val VERSION_CODE = IntSetting("version_code", 0)

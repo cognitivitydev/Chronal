@@ -38,11 +38,10 @@ import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.rectangle
 import androidx.graphics.shapes.toPath
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PlayPauseIcon(
     paused: Boolean, modifier: Modifier = Modifier,
-    playColor: Color = MaterialTheme.colorScheme.onPrimary, pauseColor: Color = MaterialTheme.colorScheme.onSurfaceVariant
+    playColor: Color = MaterialTheme.colorScheme.onPrimary, pauseColor: Color = MaterialTheme.colorScheme.onSecondaryContainer
 ) {
     val animatedColor by animateColorAsState(
         targetValue = if (paused) pauseColor else playColor,

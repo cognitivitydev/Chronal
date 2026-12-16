@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.toPath
+import dev.cognitivity.chronal.ChronalApp
 import dev.cognitivity.chronal.metronome.tracks.ClickTrack
 import dev.cognitivity.chronal.settings.Settings
 import kotlinx.coroutines.delay
@@ -46,6 +47,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GridDisplayItem(index: Int, track: ClickTrack, modifier: Modifier = Modifier) {
+    val metronome = ChronalApp.getInstance().metronome
+
     val shape = remember(index) { getShape(index) }
     val morphedShape = Morph(MaterialShapes.Circle, shape)
 
@@ -67,9 +70,12 @@ fun GridDisplayItem(index: Int, track: ClickTrack, modifier: Modifier = Modifier
     LaunchedEffect(track) {
         track.updateEvents.collect { beat ->
             if(beat.duration < 0) return@collect
+            val timestamp = metronome.timestamp
 
             coroutineScope.launch {
                 delay(Settings.VISUAL_LATENCY.get().toLong())
+                if(!metronome.playing || timestamp != metronome.timestamp) return@launch
+
                 track.vibrate(beat)
 
                 baseScale.snapTo(0.9f)

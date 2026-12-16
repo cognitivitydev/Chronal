@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,8 +40,9 @@ import androidx.compose.ui.window.DialogProperties
 import dev.cognitivity.chronal.ChronalApp
 import dev.cognitivity.chronal.R
 import dev.cognitivity.chronal.activity.MainActivity
+import dev.cognitivity.chronal.settings.types.consts.MetronomeDisplayMode
 import dev.cognitivity.chronal.ui.metronome.components.MetronomeDisplay
-import dev.cognitivity.chronal.ui.metronome.components.PlayButton
+import dev.cognitivity.chronal.ui.metronome.components.PlayRow
 import dev.cognitivity.chronal.ui.metronome.components.TempoControlsDialog
 import dev.cognitivity.chronal.ui.metronome.components.TrackList
 import dev.cognitivity.chronal.ui.metronome.components.metronomeGestures
@@ -51,7 +51,6 @@ import dev.cognitivity.chronal.ui.metronome.pages.ConductorDisplay
 import dev.cognitivity.chronal.ui.metronome.pages.GridDisplay
 import dev.cognitivity.chronal.ui.metronome.pages.PieDisplay
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel, padding: PaddingValues) {
     val metronome = ChronalApp.getInstance().metronome
@@ -99,8 +98,8 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                             .background(MaterialTheme.colorScheme.surface)
                     )
                     Spacer(Modifier.height(16.dp))
-                    PlayButton(mainActivity, viewModel,
-                        onClick = {
+                    PlayRow(mainActivity, viewModel,
+                        onTogglePlay = {
                             viewModel.setPlaying(!playing)
                             mainActivity.setKeepScreenOn(!playing)
                         },
@@ -128,8 +127,8 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                         .padding(8.dp)
                 )
                 Spacer(Modifier.height(16.dp))
-                PlayButton(mainActivity, viewModel,
-                    onClick = {
+                PlayRow(mainActivity, viewModel,
+                    onTogglePlay = {
                         viewModel.setPlaying(!playing)
                         mainActivity.setKeepScreenOn(!playing)
                     },
@@ -166,10 +165,10 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                         )
                 ) {
                     when(viewModel.displayMode.collectAsState().value) {
-                        DisplayMode.CLOCK -> CircularDisplay(viewModel, tracks)
-                        DisplayMode.CONDUCTOR -> ConductorDisplay(viewModel, metronome, tracks)
-                        DisplayMode.GRID -> GridDisplay(viewModel, tracks)
-                        DisplayMode.PIE -> PieDisplay(viewModel, tracks)
+                        MetronomeDisplayMode.CLOCK -> CircularDisplay(viewModel, tracks)
+                        MetronomeDisplayMode.CONDUCTOR -> ConductorDisplay(viewModel, metronome, tracks)
+                        MetronomeDisplayMode.GRID -> GridDisplay(viewModel, tracks)
+                        MetronomeDisplayMode.PIE -> PieDisplay(viewModel, tracks)
                     }
                     IconButton(
                         onClick = { viewModel.setFullscreenMode(false) },

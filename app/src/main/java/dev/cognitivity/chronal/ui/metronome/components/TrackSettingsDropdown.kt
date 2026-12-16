@@ -73,7 +73,7 @@ fun TrackSettingsDropdown(track: MetronomeTrack, expanded: Boolean, canDelete: B
         DropdownMenuGroup(
             shapes = MenuDefaults.groupShape(0, if(!isOutsideEditor) 2 else 1),
         ) {
-            MenuDefaults.Label {
+            MenuDefaults.DropdownMenuGroupLabel {
                 Text(track.name)
             }
             HorizontalDivider(
@@ -130,7 +130,7 @@ fun TrackSettingsDropdown(track: MetronomeTrack, expanded: Boolean, canDelete: B
                         )
                     },
                     shape = MenuDefaults.itemShape(0, 1).shape,
-                    colors = MenuDefaults.selectableItemVibrantColors(),
+                    colors = MenuDefaults.itemVibrantColors(),
                     onClick = {
                         onSwitchEditor()
                     }

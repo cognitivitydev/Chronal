@@ -79,6 +79,7 @@
     <string name="page_metronome">Metronome</string>
     <string name="page_settings">Settings</string>
     <string name="page_settings_gestures">Gestures</string>
+    <string name="page_settings_favorite_shortcut">Shortcut button</string>
     <string name="page_settings_a4_frequency">A4 Frequency</string>
     <string name="page_settings_accidentals">Accidentals</string>
     <string name="page_settings_app_info">App info</string>
@@ -127,11 +128,17 @@
     <string name="notification_practice_reminder_title">Time to practice!</string>
     <string name="notification_practice_reminder_text">Haven\'t seen you yet. Ready to start?</string>
     <string name="notification_practice_reminder_open">Open</string>
-    <string name="metronome_option_beat_detector">Beat detector</string>
-    <string name="metronome_option_change_sounds">Change sounds</string>
-    <string name="metronome_option_fullscreen_mode">Fullscreen mode</string>
-    <string name="metronome_option_play_audio">Play audio</string>
-    <string name="metronome_option_tap_tempo">Tap tempo</string>
+    <string name="metronome_shortcut_edit_sound">Sound &amp; vibration</string>
+    <string name="metronome_shortcut_edit_sound_device">Playing on %1$s</string>
+    <string name="metronome_shortcut_edit_sound_device_latency">%1$d ms latency</string>
+    <string name="metronome_shortcut_edit_sound_volume_master">Master volume</string>
+    <string name="metronome_shortcut_edit_sound_volume_individual">Manage track volumes</string>
+    <string name="metronome_shortcut_edit_sound_vibration_master">Master vibrations</string>
+    <string name="metronome_shortcut_edit_sound_vibration_individual">Manage track vibrations</string>
+    <string name="metronome_shortcut_edit_modifiers">Edit modifiers</string>
+    <string name="metronome_shortcut_change_display">Change display</string>
+    <string name="metronome_shortcut_maximize_mode">Maximize</string>
+    <string name="metronome_shortcut_fullscreen_mode">Fullscreen</string>
 
     <string name="simple_editor_beat">Beat</string>
     <string name="simple_editor_beat_count">Beat count</string>

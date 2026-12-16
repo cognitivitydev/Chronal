@@ -328,7 +328,7 @@ private fun PrecisionSelectorRow(
             )
             ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 options.forEachIndexed { index, option ->
-                    DropdownMenuItem(
+                    SelectableDropdownMenuItem(
                         selected = selected == option,
                         onClick = {
                             onSelected(option)

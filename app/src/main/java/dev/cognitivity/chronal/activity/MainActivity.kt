@@ -72,6 +72,7 @@ import androidx.navigation.compose.rememberNavController
 import dev.cognitivity.chronal.ChronalApp
 import dev.cognitivity.chronal.R
 import dev.cognitivity.chronal.settings.Settings
+import dev.cognitivity.chronal.settings.types.consts.MetronomeDisplayMode
 import dev.cognitivity.chronal.settings.types.consts.StartScreen
 import dev.cognitivity.chronal.ui.ChangelogSheet
 import dev.cognitivity.chronal.ui.metronome.MetronomePageMain
@@ -146,6 +147,7 @@ class MainActivity : BaseActivity() {
                 metronomeViewModel.setShowBpmDialog(true)
                 metronomeViewModel.setBpmDialogTab(1)
             }
+            metronomeViewModel.setDisplayMode(MetronomeDisplayMode.entries[Settings.LAST_DISPLAY_MODE.get()])
         }
     }
 

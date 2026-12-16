@@ -829,7 +829,7 @@ class InstrumentActivity : BaseActivity() {
                 } else matchingCategories
 
                 categories.forEach { existingCategory ->
-                    DropdownMenuItem(
+                    CheckableDropdownMenuItem(
                         text = { Text(existingCategory) },
                         checkedLeadingIcon = {
                             Icon(
@@ -888,7 +888,7 @@ class InstrumentActivity : BaseActivity() {
                 )
                 pitches.forEach { pitch ->
                     val pitchName = noteSystem.getName(pitch).enharmonic ?: noteSystem.getName(pitch).name
-                    DropdownMenuItem(
+                    CheckableDropdownMenuItem(
                         text = { Text(pitchName) },
                         checkedLeadingIcon = {
                             Icon(
