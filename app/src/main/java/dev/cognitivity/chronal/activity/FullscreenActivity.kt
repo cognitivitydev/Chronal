@@ -90,6 +90,10 @@ class FullscreenActivity : BaseActivity() {
             )
         }
 
+        if(metronome.playing) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+
         setContent {
             MetronomeTheme {
                 MainContent()
@@ -176,11 +180,12 @@ class FullscreenActivity : BaseActivity() {
             modifier = Modifier.fillMaxSize()
                 .metronomeGestures(
                     onTap = {
-                        if(metronome.playing) metronome.stop() else metronome.start()
                         if(metronome.playing) {
-                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                        } else {
+                            metronome.stop()
                             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            metronome.start()
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
                     },
                     onSwipe = { amount ->

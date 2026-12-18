@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -58,13 +59,16 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
     val playing by viewModel.playing.collectAsState()
     val tracks by viewModel.tracks.collectAsState()
 
+    LaunchedEffect(playing) {
+        mainActivity.setKeepScreenOn(playing)
+    }
+
     BoxWithConstraints(
         modifier = Modifier.fillMaxSize()
             .padding(padding)
             .metronomeGestures(
                 onTap = {
                     viewModel.setPlaying(!playing)
-                    mainActivity.setKeepScreenOn(!playing)
                 },
                 onHold = {
                     viewModel.setShowBpmDialog(true)
@@ -102,7 +106,6 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                     PlayButton(mainActivity, viewModel,
                         onClick = {
                             viewModel.setPlaying(!playing)
-                            mainActivity.setKeepScreenOn(!playing)
                         },
                         modifier = Modifier.fillMaxWidth()
                             .weight(1f)
@@ -131,7 +134,6 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                 PlayButton(mainActivity, viewModel,
                     onClick = {
                         viewModel.setPlaying(!playing)
-                        mainActivity.setKeepScreenOn(!playing)
                     },
                     modifier = Modifier.wrapContentHeight()
                         .align(Alignment.CenterHorizontally)
@@ -154,7 +156,6 @@ fun MetronomePageMain(mainActivity: MainActivity, viewModel: MetronomeViewModel,
                         .metronomeGestures(
                             onTap = {
                                 viewModel.setPlaying(!playing)
-                                mainActivity.setKeepScreenOn(!playing)
                             },
                             onHold = {
                                 viewModel.setShowBpmDialog(true)
