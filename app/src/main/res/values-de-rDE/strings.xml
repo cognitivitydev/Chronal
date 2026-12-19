@@ -110,7 +110,6 @@
     <string name="metronome_display_grid">Raster</string>
     <string name="metronome_display_pie">Kreis</string>
     <string name="metronome_switch_display_mode">Anzeigemodus wechseln</string>
-    <string name="metronome_conductor_not_supported">Die aktuelle Taktart wird noch nicht unterstützt.</string>
     <string name="metronome_conductor_flip">Horizontal spiegeln</string>
     <string name="metronome_increase_tempo">Tempo erhöhen</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -119,11 +118,6 @@
     <string name="notification_practice_reminder_title">Zeit zum Üben!</string>
     <string name="notification_practice_reminder_text">Heute noch nicht geübt. Bereit loszulegen?</string>
     <string name="notification_practice_reminder_open">Öffnen</string>
-    <string name="metronome_option_beat_detector">Beat-Erkennung</string>
-    <string name="metronome_option_change_sounds">Klänge ändern</string>
-    <string name="metronome_option_fullscreen_mode">Vollbildmodus</string>
-    <string name="metronome_option_play_audio">Audio abspielen</string>
-    <string name="metronome_option_tap_tempo">Tempo tippen</string>
     <string name="simple_editor_beat">Notenwert</string>
     <string name="simple_editor_beat_count">Anzahl Schläge</string>
     <string name="simple_editor_beat_auto">Auto</string>
