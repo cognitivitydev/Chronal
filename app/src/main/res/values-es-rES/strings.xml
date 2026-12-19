@@ -110,7 +110,6 @@
     <string name="metronome_display_grid">Cuadrícula</string>
     <string name="metronome_display_pie">Circular</string>
     <string name="metronome_switch_display_mode">Cambiar modo de visualización</string>
-    <string name="metronome_conductor_not_supported">La métrica establecida aún no es soportada.</string>
     <string name="metronome_conductor_flip">Girar horizontalmente</string>
     <string name="metronome_increase_tempo">Incrementar tempo</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -119,11 +118,6 @@
     <string name="notification_practice_reminder_title">¡Hora de practicar!</string>
     <string name="notification_practice_reminder_text">No te he visto. ¿Preparado para empezar?</string>
     <string name="notification_practice_reminder_open">Abrir</string>
-    <string name="metronome_option_beat_detector">Detector de ritmo</string>
-    <string name="metronome_option_change_sounds">Cambiar sonidos</string>
-    <string name="metronome_option_fullscreen_mode">Modo a pantalla completa</string>
-    <string name="metronome_option_play_audio">Reproducir audio</string>
-    <string name="metronome_option_tap_tempo">Pulsar tempo</string>
     <string name="simple_editor_beat">Pulso</string>
     <string name="simple_editor_beat_count">Cuenta de pulso</string>
     <string name="simple_editor_beat_auto">Auto</string>
