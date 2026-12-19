@@ -67,10 +67,6 @@
     <string name="generic_settings">Ustawienia</string>
     <string name="generic_start">Start</string>
     <string name="generic_stop">Zatrzymaj</string>
-    <string name="metronome_option_change_sounds">Zmień dźwięki</string>
-    <string name="metronome_option_fullscreen_mode">Tryb pełnoekranowy</string>
-    <string name="metronome_option_play_audio">Odtwórz dźwięk</string>
-    <string name="metronome_option_tap_tempo">Nabij tempo</string>
     <string name="simple_editor_beat">Wartość</string>
     <string name="simple_editor_beat_count">Liczba miar</string>
     <string name="simple_editor_beat_auto">Auto</string>
