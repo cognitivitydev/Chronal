@@ -163,7 +163,7 @@ class AudioTrackStreamer(
             writeStartSilence()
             return
         }
-        if(skipSamplesRemaining > 0L) {
+        if(endSilenceSamplesRemaining > 0L) {
             writeEndSilence()
             return
         }
