@@ -106,7 +106,6 @@
     <string name="metronome_display_grid">Mřížka</string>
     <string name="metronome_display_pie">Koláčový diagram</string>
     <string name="metronome_switch_display_mode">Přepnout režim zobrazení</string>
-    <string name="metronome_conductor_not_supported">Nastavený takt není zatím podporován.</string>
     <string name="metronome_conductor_flip">Překlopit vodorovně</string>
     <string name="metronome_increase_tempo">Zvýšit tempo</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -115,11 +114,6 @@
     <string name="notification_practice_reminder_title">Je čas cvičit!</string>
     <string name="notification_practice_reminder_text">Ještě jsme se neviděli. Jste připraveni začít?</string>
     <string name="notification_practice_reminder_open">Otevřít</string>
-    <string name="metronome_option_beat_detector">Detektor tempa</string>
-    <string name="metronome_option_change_sounds">Změnit zvuky</string>
-    <string name="metronome_option_fullscreen_mode">Režim celé obrazovky</string>
-    <string name="metronome_option_play_audio">Přehrávat audio</string>
-    <string name="metronome_option_tap_tempo">Odklepat tempo</string>
     <string name="simple_editor_beat">Doba</string>
     <string name="simple_editor_beat_count">Počet dob</string>
     <string name="simple_editor_beat_auto">Automaticky</string>
