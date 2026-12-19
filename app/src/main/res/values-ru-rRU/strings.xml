@@ -106,7 +106,6 @@
     <string name="metronome_display_grid">Сетка</string>
     <string name="metronome_display_pie">Круг</string>
     <string name="metronome_switch_display_mode">Сменить режим отображения</string>
-    <string name="metronome_conductor_not_supported">Текущий размер такта пока не поддерживается.</string>
     <string name="metronome_conductor_flip">Отразить по горизонтали</string>
     <string name="metronome_increase_tempo">Увеличить темп</string>
     <string name="metronome_notification_title">%d уд/мин</string>
@@ -115,11 +114,6 @@
     <string name="notification_practice_reminder_title">Пора заниматься!</string>
     <string name="notification_practice_reminder_text">Давно вас не было. Готовы начать?</string>
     <string name="notification_practice_reminder_open">Открыть</string>
-    <string name="metronome_option_beat_detector">Детектор ударов</string>
-    <string name="metronome_option_change_sounds">Сменить звуки</string>
-    <string name="metronome_option_fullscreen_mode">Полноэкранный режим</string>
-    <string name="metronome_option_play_audio">Воспроизводить звук</string>
-    <string name="metronome_option_tap_tempo">Тап-темп</string>
     <string name="simple_editor_beat">Доля</string>
     <string name="simple_editor_beat_count">Количество долей</string>
     <string name="simple_editor_beat_auto">Авто</string>
