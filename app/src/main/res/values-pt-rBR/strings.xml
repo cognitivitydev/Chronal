@@ -107,7 +107,6 @@
     <string name="metronome_display_conductor">Regente</string>
     <string name="metronome_display_grid">Grade de ritmo</string>
     <string name="metronome_switch_display_mode">Alternar modo de exibição</string>
-    <string name="metronome_conductor_not_supported">O compasso atual ainda não é suportado.</string>
     <string name="metronome_conductor_flip">Girar horizontalmente</string>
     <string name="metronome_increase_tempo">Aumentar o ritmo</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -116,11 +115,6 @@
     <string name="notification_practice_reminder_title">Hora de praticar!</string>
     <string name="notification_practice_reminder_text">Ainda não te vi por aqui hoje. Vamos praticar?</string>
     <string name="notification_practice_reminder_open">Abrir</string>
-    <string name="metronome_option_beat_detector">Detector de batida</string>
-    <string name="metronome_option_change_sounds">Alterar sons</string>
-    <string name="metronome_option_fullscreen_mode">Modo tela cheia</string>
-    <string name="metronome_option_play_audio">Reproduzir áudio</string>
-    <string name="metronome_option_tap_tempo">Tempo de batida</string>
     <string name="simple_editor_beat">Batida</string>
     <string name="simple_editor_beat_count">Contagem de batidas</string>
     <string name="simple_editor_beat_auto">Automático</string>
