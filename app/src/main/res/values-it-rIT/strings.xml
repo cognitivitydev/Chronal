@@ -111,7 +111,6 @@
     <string name="metronome_display_grid">Griglia</string>
     <string name="metronome_display_pie">Grafico a torta</string>
     <string name="metronome_switch_display_mode">Cambia modalità di visualizzazione</string>
-    <string name="metronome_conductor_not_supported">Questa indicazione di tempo non è supportata</string>
     <string name="metronome_conductor_flip">Capovolgi orizzontalmente</string>
     <string name="metronome_increase_tempo">Aumenta tempo</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -120,11 +119,6 @@
     <string name="notification_practice_reminder_title">Ora di far pratica!</string>
     <string name="notification_practice_reminder_text">Non ti abbiamo ancora visto. Pronto per iniziare?</string>
     <string name="notification_practice_reminder_open">Apri</string>
-    <string name="metronome_option_beat_detector">Rileva battito</string>
-    <string name="metronome_option_change_sounds">Cambia suoni</string>
-    <string name="metronome_option_fullscreen_mode">Schermo intero</string>
-    <string name="metronome_option_play_audio">Riproduci audio</string>
-    <string name="metronome_option_tap_tempo">Battere il tempo</string>
     <string name="simple_editor_beat">Battito</string>
     <string name="simple_editor_beat_count">Numeri battute</string>
     <string name="simple_editor_beat_auto">Auto</string>
