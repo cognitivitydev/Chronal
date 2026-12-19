@@ -107,7 +107,6 @@
     <string name="metronome_display_grid">Grille</string>
     <string name="metronome_display_pie">Camembert</string>
     <string name="metronome_switch_display_mode">Changer de mode d\'affichage</string>
-    <string name="metronome_conductor_not_supported">Cette indication de mesure n\'est pas encore supportée.</string>
     <string name="metronome_conductor_flip">Image miroir</string>
     <string name="metronome_increase_tempo">Augmenter le tempo</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -116,11 +115,6 @@
     <string name="notification_practice_reminder_title">Il est temps de s\'exercer !</string>
     <string name="notification_practice_reminder_text">Où es-tu ? Tu es prêt ?</string>
     <string name="notification_practice_reminder_open">Ouvrir</string>
-    <string name="metronome_option_beat_detector">Détecteur de battements</string>
-    <string name="metronome_option_change_sounds">Changer de sons</string>
-    <string name="metronome_option_fullscreen_mode">Mode plein écran</string>
-    <string name="metronome_option_play_audio">Lire des sons</string>
-    <string name="metronome_option_tap_tempo">Tapoter le tempo</string>
     <string name="simple_editor_beat">Tempo</string>
     <string name="simple_editor_beat_count">Nombre de battements</string>
     <string name="simple_editor_beat_auto">Auto</string>
