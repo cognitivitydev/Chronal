@@ -68,6 +68,9 @@ class MetronomeViewModel: ViewModel() {
     private val _flipConductor = MutableStateFlow(false)
     val flipConductor: StateFlow<Boolean> = _flipConductor.asStateFlow()
 
+    private val _groupedConductor = MutableStateFlow(false)
+    val groupedConductor: StateFlow<Boolean> = _groupedConductor.asStateFlow()
+
     private val _showBpmDialog = MutableStateFlow(false)
     val showBpmDialog: StateFlow<Boolean> = _showBpmDialog.asStateFlow()
 
@@ -178,6 +181,7 @@ class MetronomeViewModel: ViewModel() {
     fun setDisplayMode(newValue: MetronomeDisplayMode) { _displayMode.value = newValue }
     fun setFullscreenMode(newValue: Boolean) { _fullscreenMode.value = newValue }
     fun setFlipConductor(newValue: Boolean) { _flipConductor.value = newValue }
+    fun setGroupedConductor(newValue: Boolean) { _groupedConductor.value = newValue }
     fun setShowBpmDialog(newValue: Boolean) { _showBpmDialog.value = newValue }
     fun setBpmDialogTab(newValue: Int) { _bpmDialogTab.value = newValue }
     fun setIntervals(newValue: List<Long>) { _intervals.value = newValue }

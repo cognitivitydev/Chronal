@@ -18,145 +18,147 @@
 
 package dev.cognitivity.chronal.ui.metronome.pages
 
-import android.graphics.Matrix
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.asAndroidPath
-import androidx.compose.ui.graphics.copy
-import androidx.compose.ui.graphics.drawscope.DrawStyle
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.cognitivity.chronal.ChronalApp
 import dev.cognitivity.chronal.R
 import dev.cognitivity.chronal.metronome.Metronome
 import dev.cognitivity.chronal.metronome.tracks.ClickTrack
 import dev.cognitivity.chronal.metronome.tracks.MetronomeTrack
+import dev.cognitivity.chronal.rhythm.metronome.Measure
 import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmAtom
+import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmNote
+import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmRest
 import dev.cognitivity.chronal.rhythm.metronome.elements.RhythmTuplet
 import dev.cognitivity.chronal.round
 import dev.cognitivity.chronal.settings.Settings
-import dev.cognitivity.chronal.toPx
 import dev.cognitivity.chronal.ui.metronome.MetronomeViewModel
+import dev.cognitivity.chronal.ui.metronome.components.ConductorPath
 import dev.cognitivity.chronal.ui.metronome.components.TempoChanger
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
 
-// TODO
-//   - separate versions for different time signatures (5/4, 6/8...)
 @Composable
-fun ConductorDisplay(viewModel: MetronomeViewModel, metronome: Metronome, tracks: List<MetronomeTrack>, modifier: Modifier = Modifier) {
+fun ConductorDisplay(
+    viewModel: MetronomeViewModel,
+    metronome: Metronome,
+    tracks: List<MetronomeTrack>,
+    modifier: Modifier = Modifier
+) {
     val displayTrack = (tracks.firstOrNull { it.enabled && it is ClickTrack } as? ClickTrack) ?: return
-    val palette = displayTrack.color.getPalette()
+    val (color, onColor) = displayTrack.color.getPalette()
+    val playing by viewModel.playing.collectAsState()
     val flipped by viewModel.flipConductor.collectAsState()
+    val customGrouping by viewModel.groupedConductor.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()
-    var loopIndex by remember { mutableIntStateOf(0) }
-    var currentTimeSignature by remember(displayTrack) { mutableStateOf(displayTrack.getRhythm().measures[0].timeSig) }
-    var (path, segments) = getConductorPath(currentTimeSignature.first)
+    val rhythm = remember(displayTrack) { displayTrack.getRhythm() }
+    var currentMeasure by remember(displayTrack) { mutableStateOf(rhythm.measures[0]) }
+    var nextMeasure by remember(displayTrack) {
+        mutableStateOf(rhythm.measures.getOrNull(1))
+    }
+
+    val beats = remember(currentMeasure, customGrouping) { getBeats(customGrouping, currentMeasure) }
+    val pattern = remember(beats.size) { getConductorPath(beats.size) }
+
+    val nextMeasureBeats = remember(nextMeasure, customGrouping) {
+        nextMeasure?.let { getBeats(customGrouping, it) }.orEmpty()
+    }
+
     val currentBeat = remember { Animatable(0f) }
+    var lastBeatId by remember(displayTrack) { mutableStateOf<Pair<Int, Int>?>(null) }
 
-
-    var lastBeatId: Pair<Int, Int>? = null // measure index and beat index
-
-    LaunchedEffect(displayTrack) {
-        displayTrack.editEvents.collect { _ ->
-            currentTimeSignature = displayTrack.getRhythm().measures[0].timeSig
-            val newPath = getConductorPath(currentTimeSignature.first)
-            path = newPath.first
-            segments = newPath.second
+    LaunchedEffect(displayTrack, customGrouping) {
+        displayTrack.editEvents.collect {
+            val updatedRhythm = displayTrack.getRhythm()
+            currentMeasure = updatedRhythm.measures[0]
+            nextMeasure = updatedRhythm.measures.getOrNull(1)
         }
     }
 
-    LaunchedEffect(displayTrack) {
+    LaunchedEffect(displayTrack, customGrouping) {
         displayTrack.updateEvents.collect { beat ->
-            val rhythm = displayTrack.getRhythm()
+            val currentRhythm = displayTrack.getRhythm()
             val timestamp = metronome.timestamp
 
             coroutineScope.launch {
-                delay(Settings.VISUAL_LATENCY.get().toLong())
+                delay(Settings.VISUAL_LATENCY.get().milliseconds)
                 if (!metronome.playing || timestamp != metronome.timestamp) return@launch
                 displayTrack.vibrate(beat)
 
-                if (beat.measure == 0 && beat.index == 0) loopIndex++
+                currentMeasure = currentRhythm.measures[beat.measure]
+                if(nextMeasure != null) {
+                    nextMeasure = currentRhythm.measures.getOrNull(beat.measure + 1) ?: currentRhythm.measures.first()
+                }
 
-                val measure = rhythm.measures[beat.measure]
-                currentTimeSignature = measure.timeSig
-
-                val beatDuration = 1f / currentTimeSignature.second.toFloat()
+                val beats = getBeats(customGrouping, currentMeasure)
                 val beatId = Pair(beat.measure, beat.index)
 
-                if (lastBeatId != beatId) {
-                    lastBeatId = beatId
+                if(lastBeatId == beatId) return@launch
+                lastBeatId = beatId
 
-                    var globalIndex = 0
-                    var currentDuration = 0.0
-                    for(element in measure.elements) {
-                        if(globalIndex >= beat.index) break
-                        when(element) {
-                            is RhythmAtom -> {
+                var globalIndex = 0
+                var currentDuration = 0.0
+                for(element in currentMeasure.elements) {
+                    if(globalIndex >= beat.index) break
+                    when(element) {
+                        is RhythmAtom -> {
+                            globalIndex++
+                            currentDuration += element.getDuration()
+                        }
+                        is RhythmTuplet -> {
+                            for(tuple in element.notes) {
+                                if(globalIndex >= beat.index) break
                                 globalIndex++
-                                currentDuration += abs(element.getDuration())
-                            }
-                            is RhythmTuplet -> {
-                                for(tuple in element.notes) {
-                                    if(globalIndex >= beat.index) break
-                                    globalIndex++
-                                    currentDuration += abs(tuple.getDuration())
-                                }
+                                currentDuration += tuple.getDuration()
                             }
                         }
                     }
-                    if(currentDuration.round(6).mod(beatDuration) != 0.0) {
-                        return@launch
-                    }
+                }
 
-                    val startAnimation = beatId
-                    var currentAnimation = currentDuration
-                    while(startAnimation == lastBeatId) {
-                        val startValue = currentAnimation
-                        val endValue = currentAnimation + beatDuration
+                var beatIndex = beats.indexOfFirst { it.startTime.round(6) == currentDuration.round(6) }.takeIf { it >= 0 } ?: return@launch
+                while(beatId == lastBeatId && beatIndex < beats.size) {
+                    val stepDuration = beats[beatIndex].duration
 
-                        currentBeat.snapTo(startValue.toFloat())
-                        currentBeat.animateTo(
-                            targetValue = endValue.toFloat(),
-                            animationSpec = tween(
-                                durationMillis = (beatDuration * 60000 / metronome.bpm * displayTrack.beatValue).toInt(),
-                                easing = CubicBezierEasing(0f, 0f, 0.5f, 0.75f)
-                            )
+                    val startValue = currentDuration
+                    val endValue = currentDuration + stepDuration
+
+                    currentBeat.snapTo(startValue.toFloat())
+                    currentBeat.animateTo(
+                        targetValue = endValue.toFloat(),
+                        animationSpec = tween(
+                            durationMillis = (stepDuration * 60000.0 / metronome.bpm * displayTrack.beatValue).toInt(),
+                            easing = CubicBezierEasing(0f, 0f, 0.5f, 0.75f)
                         )
-                        currentAnimation += beatDuration
-                    }
+                    )
+                    currentDuration = endValue
+                    beatIndex++
                 }
             }
         }
@@ -167,152 +169,129 @@ fun ConductorDisplay(viewModel: MetronomeViewModel, metronome: Metronome, tracks
             if(!playing) return@collect
             coroutineScope.launch {
                 currentBeat.snapTo(0f)
-                loopIndex = 0
             }
         }
     }
 
-    Column {
+    Column(modifier = modifier) {
         Box(
             modifier = Modifier.fillMaxSize()
                 .weight(1f)
                 .padding(8.dp)
         ) {
-            if(segments.isEmpty()) {
-                Column(
-                    modifier = Modifier.align(Alignment.Center)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.outline_person_off_24),
-                        contentDescription = stringResource(R.string.generic_error),
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                            .size(32.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = stringResource(R.string.metronome_conductor_not_supported),
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                            .padding(8.dp),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            } else {
-                DrawPath(flipped, path.copy(), 0f, 0f, color = palette.onColor, style = Stroke(width = 4.dp.toPx()))
-                if(!metronome.playing && currentBeat.value == 0f) {
-                    return@Box
-                }
+            Card(
+                modifier = Modifier.animateContentSize(
+                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                )
+            ) {
+                if(playing && beats.size != nextMeasureBeats.size && nextMeasureBeats.isNotEmpty()) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = buildAnnotatedString {
+                                val string = stringResource(R.string.metronome_conductor_next_beats, nextMeasureBeats.size)
+                                append(string)
 
-                val measureDuration = currentTimeSignature.first / currentTimeSignature.second.toFloat()
-
-                val reorderedSegments = segments.dropLast(1)
-                val beatDuration = 1f / currentTimeSignature.second
-                var remaining = if(segments.size > 2) 50f else 10f
-
-                // downbeats
-                val downStart = 0f
-                val downEnd = segments[0]
-                val downStartTime = measureDuration - (beatDuration / 3)
-                val downEndTime = measureDuration
-
-                if (currentBeat.value in downStartTime..downEndTime) {
-                    val progress = (currentBeat.value - downStartTime) / (downEndTime - downStartTime)
-                    val selectedEnd = downStart + (downEnd - downStart) * progress
-                    val selectedStart = selectedEnd - remaining
-
-                    if (selectedStart <= 0f) {
-                        DrawPath(flipped, path.copy(), 0f, selectedEnd, color = palette.color)
-                        remaining -= abs(selectedEnd)
-                    } else {
-                        DrawPath(flipped, path.copy(), selectedStart, selectedEnd, color = palette.color)
-                        remaining = 0f
-                    }
-                }
-
-                // other beats
-                for(reversedIndex in reorderedSegments.indices) {
-                    val i = reorderedSegments.size - 1 - reversedIndex
-                    val start = reorderedSegments[i]
-                    val end = if (i == reorderedSegments.lastIndex) segments.last() else reorderedSegments[i + 1]
-                    val length = end - start
-
-                    val targetBeat = beatDuration * i
-                    val nextBeat = beatDuration * (i + 1)
-
-                    if (currentBeat.value in targetBeat..nextBeat && remaining > 0f) {
-                        val factor = (currentBeat.value - targetBeat) / (nextBeat - targetBeat)
-                        val lengthMultiplier = if (i == reorderedSegments.lastIndex) 1.5f else 1f
-                        val selectedEnd = lengthMultiplier * length * factor + start
-                        val selectedStart = selectedEnd - remaining
-
-                        if (selectedStart <= 0) {
-                            DrawPath(flipped, path.copy(), 0f, selectedEnd, color = palette.color)
-                            remaining -= abs(selectedEnd)
-                        } else {
-                            DrawPath(flipped, path.copy(), selectedStart, selectedEnd, color = palette.color)
-                            remaining = 0f
+                                val beats = nextMeasureBeats.size.toString()
+                                val start = string.indexOf(beats)
+                                if(start >= 0) {
+                                    addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, start + beats.length)
+                                }
+                            },
+                            style = MaterialTheme.typography.bodyMediumEmphasized,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        if(customGrouping && nextMeasureBeats.any { it.duration != 1.0 / nextMeasure!!.timeSig.second.toDouble() }) {
+                            val beatValues = nextMeasureBeats.joinToString("+") {
+                                (it.duration * nextMeasure!!.timeSig.second).toInt().toString()
+                            }
+                            Text(
+                                text = "($beatValues)",
+                                style = MaterialTheme.typography.labelMediumEmphasized,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
             }
-        }
-
-        Box(
-            modifier = Modifier.align(Alignment.CenterHorizontally)
-        ) {
-            val metronome = ChronalApp.getInstance().metronome
-
-            TempoChanger(
-                modifier = Modifier.padding(8.dp)
-                    .align(Alignment.Center),
-                bpm = metronome.bpm,
-                onIncrement = {
-                    viewModel.setBpm(metronome.bpm + 1)
-                },
-                onDecrement = {
-                    viewModel.setBpm(metronome.bpm - 1)
-                },
-                onClick = {
-                    viewModel.setShowBpmDialog(true)
-                }
+            ConductorPath(
+                pattern = pattern,
+                beats = beats,
+                measure = currentMeasure,
+                beat = currentBeat.value,
+                playing = playing,
+                flipped = flipped,
+                color = color,
+                onColor = onColor,
+                modifier = Modifier.fillMaxSize()
+                    .padding(8.dp),
             )
         }
-    }
-}
 
-@Composable
-fun BoxScope.DrawPath(flipped: Boolean, path: Path, start: Float, end: Float, color: Color, style: DrawStyle = Stroke(width = 6.dp.toPx())) {
-    Canvas(
-        modifier = Modifier.aspectRatio(1f)
-            .fillMaxSize()
-            .align(Alignment.Center)
-            .graphicsLayer(
-                scaleX = if (flipped) -1f else 1f,
-                scaleY = 1f,
-            )
-    ) {
-        val matrix = Matrix()
-        val pathSize = path.getBounds().size
-        val sx = size.width / pathSize.width
-        val sy = size.height / pathSize.height
-        val scale = if (sx < sy) sx else sy
-        matrix.setScale(scale, scale)
-        path.asAndroidPath().transform(matrix)
-        val measurer = PathMeasure()
-        measurer.setPath(path, false)
-        val newPath = Path()
-        measurer.getSegment(start * scale, if(end == 0f) measurer.length else end * scale, newPath, true)
-
-        drawPath(
-            path = newPath,
-            color = color,
-            style = style
+        TempoChanger(
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(8.dp),
+            bpm = metronome.bpm,
+            onIncrement = { viewModel.setBpm(metronome.bpm + 1) },
+            onDecrement = { viewModel.setBpm(metronome.bpm - 1) },
+            onClick = { viewModel.setShowBpmDialog(true) }
         )
     }
 }
 
-fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
+data class ConductorPattern(
+    val path: Path,
+    val segments: List<Float>
+)
+
+data class ConductorBeat(
+    val startTime: Double,
+    val duration: Double,
+    val endTime: Double = startTime + duration
+)
+
+private fun getBeats(customGrouping: Boolean, measure: Measure): List<ConductorBeat> {
+    if(!customGrouping) {
+        val beatDuration = 1.0 / measure.timeSig.second.toDouble()
+        return List(measure.timeSig.first) { ConductorBeat(it * beatDuration, beatDuration) }
+    }
+
+    var currentDuration = 0.0
+    val beats = mutableListOf<ConductorBeat>()
+    for(element in measure.elements) {
+        when(element) {
+            is RhythmNote -> {
+                beats.add(ConductorBeat(currentDuration, element.getDuration()))
+                currentDuration += element.getDuration()
+            }
+            is RhythmRest -> {
+                if(beats.isEmpty()) beats.add(ConductorBeat(currentDuration, element.getDuration()))
+                else {
+                    beats[beats.lastIndex] = beats[beats.lastIndex].copy(duration = beats[beats.lastIndex].duration + element.getDuration())
+                }
+                currentDuration += element.getDuration()
+            }
+            is RhythmTuplet -> {
+                for(tuple in element.notes) {
+                    if(tuple is RhythmRest) {
+                        if(beats.isEmpty()) beats.add(ConductorBeat(currentDuration, tuple.getDuration()))
+                        else {
+                            beats[beats.lastIndex] = beats[beats.lastIndex].copy(duration = beats[beats.lastIndex].duration + tuple.getDuration())
+                        }
+                    } else {
+                        beats.add(ConductorBeat(currentDuration, tuple.getDuration()))
+                    }
+                }
+                currentDuration += element.getDuration()
+            }
+        }
+    }
+    return beats
+}
+
+private fun getConductorPath(beats: Int): ConductorPattern {
     fun measure(path: Path): Float {
         val measurer = PathMeasure()
         measurer.setPath(path, false)
@@ -320,7 +299,7 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
     }
     when(beats) {
         1 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeLineTo(0f, 100f)
@@ -329,10 +308,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         2 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeCubicTo(0f, 0f, -0.04f, 1.56f, 0f, 2.91f)
@@ -351,10 +330,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         3 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeLineTo(0f, 100f)
@@ -370,10 +349,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         4 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeLineTo(0f, 100f)
@@ -392,10 +371,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         5 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeLineTo(0f, 100f)
@@ -418,10 +397,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         6 -> {
-            var segmentLengths = floatArrayOf()
+            val segmentLengths = mutableListOf<Float>()
             val path = Path().apply {
                 moveTo(50f, 0f)
                 relativeLineTo(0f, 100f)
@@ -447,10 +426,10 @@ fun getConductorPath(beats: Int): Pair<Path, FloatArray> {
                 segmentLengths += measure(this)
                 close()
             }
-            return path to segmentLengths
+            return ConductorPattern(path, segmentLengths)
         }
         else -> {
-            return Path() to floatArrayOf()
+            return ConductorPattern(Path(), mutableListOf())
         }
     }
 }

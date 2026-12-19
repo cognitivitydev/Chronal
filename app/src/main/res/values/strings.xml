@@ -119,8 +119,12 @@
     <string name="metronome_display_pie">Pie</string>
     <string name="metronome_switch_display_mode">Switch display modes</string>
 
-    <string name="metronome_conductor_not_supported">Current time signature is not yet supported.</string>
+    <string name="metronome_conductor_not_supported">Current time signature is not yet supported. (%1$s)</string>
+    <string name="metronome_conductor_next_beats">Next: %1$s</string>
+    <string name="metronome_conductor_next_pattern">(%1$s)</string>
     <string name="metronome_conductor_flip">Flip horizontally</string>
+    <string name="metronome_conductor_group_beats">Group beats</string>
+    <string name="metronome_conductor_group_beats_hint">Groups beats by note durations instead of the current time signature.</string>
     <string name="metronome_increase_tempo">Increase tempo</string>
     <string name="metronome_notification_title">%d BPM</string>
     <string name="metronome_notification_playing">Playing.</string>

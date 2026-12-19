@@ -113,31 +113,56 @@ fun DisplaySelectorSheet(viewModel: MetronomeViewModel) {
                     // additional settings
                     if(mode == MetronomeDisplayMode.CONDUCTOR) {
                         val flipConductor by viewModel.flipConductor.collectAsState()
+                        val groupedBeats by viewModel.groupedConductor.collectAsState()
                         AnimatedVisibility(
                             visible = displayMode == MetronomeDisplayMode.CONDUCTOR,
                             enter = expandVertically(MaterialTheme.motionScheme.fastSpatialSpec()),
                             exit = shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec()),
                             modifier = Modifier.padding(start = 16.dp)
                         ) {
-                            SegmentedListItem(
-                                selected = flipConductor,
-                                onClick = { viewModel.setFlipConductor(!flipConductor) },
-                                shapes = ListItemDefaults.segmentedShapes(index + 1, count + 1),
-                                leadingContent = {
-                                    Icon(
-                                        painter = painterResource(R.drawable.outline_flip_24),
-                                        contentDescription = stringResource(R.string.metronome_conductor_flip)
-                                    )
-                                },
-                                trailingContent = {
-                                    Switch(
-                                        checked = flipConductor,
-                                        onCheckedChange = { viewModel.setFlipConductor(it) }
-                                    )
-                                },
-                                content = { Text(stringResource(R.string.metronome_conductor_flip)) },
-                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-                            )
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+                            ) {
+                                SegmentedListItem(
+                                    selected = flipConductor,
+                                    onClick = { viewModel.setFlipConductor(!flipConductor) },
+                                    shapes = ListItemDefaults.segmentedShapes(index + 1, count + 2),
+                                    leadingContent = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.outline_flip_24),
+                                            contentDescription = null
+                                        )
+                                    },
+                                    trailingContent = {
+                                        Switch(
+                                            checked = flipConductor,
+                                            onCheckedChange = { viewModel.setFlipConductor(it) }
+                                        )
+                                    },
+                                    content = { Text(stringResource(R.string.metronome_conductor_flip)) },
+                                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                                )
+                                SegmentedListItem(
+                                    selected = groupedBeats,
+                                    onClick = { viewModel.setGroupedConductor(!groupedBeats) },
+                                    shapes = ListItemDefaults.segmentedShapes(index + 2, count + 2),
+                                    leadingContent = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.outline_workspaces_24),
+                                            contentDescription = null
+                                        )
+                                    },
+                                    trailingContent = {
+                                        Switch(
+                                            checked = groupedBeats,
+                                            onCheckedChange = { viewModel.setGroupedConductor(it) }
+                                        )
+                                    },
+                                    content = { Text(stringResource(R.string.metronome_conductor_group_beats)) },
+                                    supportingContent = { Text(stringResource(R.string.metronome_conductor_group_beats_hint)) },
+                                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                                )
+                            }
                         }
                     }
                 }
