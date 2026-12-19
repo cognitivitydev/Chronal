@@ -111,7 +111,6 @@
     <string name="metronome_display_grid">Grilă</string>
     <string name="metronome_display_pie">Pie</string>
     <string name="metronome_switch_display_mode">Comutați modurile de afișare</string>
-    <string name="metronome_conductor_not_supported">Măsura nu este încă suportată.</string>
     <string name="metronome_conductor_flip">Rotiți orizontal</string>
     <string name="metronome_increase_tempo">Crește tempo-ul</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -120,11 +119,6 @@
     <string name="notification_practice_reminder_title">E timpul să exersezi!</string>
     <string name="notification_practice_reminder_text">Nu te-am văzut încă. Ești gata să începi?</string>
     <string name="notification_practice_reminder_open">Deschis</string>
-    <string name="metronome_option_beat_detector">Detector bătăi</string>
-    <string name="metronome_option_change_sounds">Schimbă sunetele</string>
-    <string name="metronome_option_fullscreen_mode">Mod ecran complet</string>
-    <string name="metronome_option_play_audio">Redă conținut audio</string>
-    <string name="metronome_option_tap_tempo">Atingeți tempo</string>
     <string name="simple_editor_beat">Beat</string>
     <string name="simple_editor_beat_count">Număr de beat-uri</string>
     <string name="simple_editor_beat_auto">Auto</string>
