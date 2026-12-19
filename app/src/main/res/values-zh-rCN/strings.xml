@@ -110,7 +110,6 @@
     <string name="metronome_display_grid">网格图案</string>
     <string name="metronome_display_pie">饼图</string>
     <string name="metronome_switch_display_mode">切换节拍显示模式</string>
-    <string name="metronome_conductor_not_supported">当前拍号暂不支持。</string>
     <string name="metronome_conductor_flip">水平翻转</string>
     <string name="metronome_increase_tempo">提高速度</string>
     <string name="metronome_notification_title">%d BPM</string>
@@ -119,11 +118,6 @@
     <string name="notification_practice_reminder_title">练习时间到！</string>
     <string name="notification_practice_reminder_text">还没见到您呢。准备好开始了吗？</string>
     <string name="notification_practice_reminder_open">打开</string>
-    <string name="metronome_option_beat_detector">节拍检测器</string>
-    <string name="metronome_option_change_sounds">更换声音</string>
-    <string name="metronome_option_fullscreen_mode">全屏模式</string>
-    <string name="metronome_option_play_audio">播放音频</string>
-    <string name="metronome_option_tap_tempo">打拍定速</string>
     <string name="simple_editor_beat">节拍</string>
     <string name="simple_editor_beat_count">节拍计数</string>
     <string name="simple_editor_beat_auto">自动</string>
