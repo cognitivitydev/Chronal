@@ -95,11 +95,6 @@
     <string name="notification_practice_reminder_title">是時候練習了！</string>
     <string name="notification_practice_reminder_text">初來乍到，準備好開始了嗎？</string>
     <string name="notification_practice_reminder_open">打開</string>
-    <string name="metronome_option_beat_detector">節拍檢測器</string>
-    <string name="metronome_option_change_sounds">更變音效</string>
-    <string name="metronome_option_fullscreen_mode">全螢幕模式</string>
-    <string name="metronome_option_play_audio">播放聲音</string>
-    <string name="metronome_option_tap_tempo">點擊節拍感測</string>
     <string name="simple_editor_beat">節拍</string>
     <string name="simple_editor_beat_count">節拍計數</string>
     <string name="simple_editor_beat_auto">自動</string>
